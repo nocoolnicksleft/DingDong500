@@ -3,15 +3,6 @@
 #include "vfd.h"
 
 
-#define P0_10 (1 << 10)
-
-#define VFD_SCK 17
-#define VFD_SOUT 18
-#define VFD_SIN 19
-
-#define VFD_MB 28
-#define VFD_SS 29
-#define VFD_RES 22
 
 #define VFD_PRINTBUFFERSIZE 120
 
@@ -36,14 +27,18 @@ static void vfd_delay(int d)
 char vfd_putc(char data)
 {
 
-  while (FIO0PIN & PO_BIT_VFD_MB); // Check if VFD is not busy 
+  while (IO0PIN & PO_BIT_VFD_MB); // Check if VFD is not busy 
   
   IOCLR = PO_BIT_VFD_SS;
+
+  vfd_delay(255);
 
   SSPDR = data; // Write byte
   data = SSPDR; // Dummy read to clear status
 
   while (!(SSPSR & SSPSR_TFE)); // Check Transmit FIFO Empty
+
+  vfd_delay(255);
 
   IOSET = PO_BIT_VFD_SS;
 
@@ -175,6 +170,12 @@ void vfd_init()
  vfd_putc(0x19); // reset & clear
  //vfd_putc(0x1A);         // set write mode
  //vfd_putc(vfd_modebits); // set write mode
+ vfd_delay(255);
+ vfd_delay(255);
+ vfd_delay(255);
+ vfd_delay(255);
+ vfd_delay(255);
+ vfd_delay(255);
 }
 
 unsigned short int vfd_pg_x1;

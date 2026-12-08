@@ -5,6 +5,7 @@
  </Autos>
  <Bookmarks/>
  <Breakpoints>
+  <BreakpointListItem actiontype="0" chainFrom="" line="1171" defaultBreakType="true" length="0" triggertype="0" useHWbreakpoint="false" group="Breakpoints" breakdatatype="0" value="0" name="unnamed" counter="0" state="2" mask="0" comparison="0" expression="" filename="J:\Publizieren\Hardware\DingDong500\Firmware501\main.c" />
   <BreakpointListItem actiontype="0" chainFrom="" line="112" defaultBreakType="true" length="0" triggertype="0" useHWbreakpoint="false" group="Breakpoints" breakdatatype="0" value="0" name="unnamed" counter="0" state="4" mask="0" comparison="0" expression="" filename="J:\Publizieren\Hardware\DingDong500\Firmware501\main.cpp" />
   <BreakpointListItem actiontype="0" chainFrom="" line="-1" defaultBreakType="true" length="0" triggertype="0" useHWbreakpoint="false" group="ARM Exceptions" breakdatatype="5" value="0" name="unnamed" counter="0" state="2" mask="0" comparison="0" expression="D_Abort" filename="" />
   <BreakpointListItem actiontype="0" chainFrom="" line="-1" defaultBreakType="true" length="0" triggertype="0" useHWbreakpoint="false" group="ARM Exceptions" breakdatatype="5" value="0" name="unnamed" counter="0" state="3" mask="0" comparison="0" expression="FIQ" filename="" />
@@ -64,7 +65,9 @@
   <Trace wrap="Yes" type="1" enabled="Yes" />
  </TraceWindow>
  <Watch1>
-  <Watches active="1" />
+  <Watches active="1" >
+   <Watchpoint linenumber="27" radix="-1" name="data" expression="data" filename="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.c" />
+  </Watches>
  </Watch1>
  <Watch2>
   <Watches active="0" />
@@ -76,24 +79,23 @@
   <Watches active="0" />
  </Watch4>
  <Files>
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="52" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware\main.c" y="905" path="J:\Publizieren\Hardware\DingDong500\Firmware\main.c" left="0" selected="0" name="unnamed" top="886" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\mp3.c" y="116" path="J:\Publizieren\Hardware\DingDong500\Firmware501\mp3.c" left="0" selected="0" name="unnamed" top="102" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="21" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\main.h" y="80" path="J:\Publizieren\Hardware\DingDong500\Firmware501\main.h" left="0" selected="0" name="unnamed" top="69" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\rtc.c" y="96" path="J:\Publizieren\Hardware\DingDong500\Firmware501\rtc.c" left="0" selected="0" name="unnamed" top="71" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\dcf.c" y="54" path="J:\Publizieren\Hardware\DingDong500\Firmware501\dcf.c" left="0" selected="0" name="unnamed" top="48" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="6" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.c" y="30" path="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.c" left="0" selected="1" name="unnamed" top="12" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="26" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\dcf.h" y="34" path="J:\Publizieren\Hardware\DingDong500\Firmware501\dcf.h" left="0" selected="0" name="unnamed" top="0" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\mp3.c" y="116" path="J:\Publizieren\Hardware\DingDong500\Firmware501\mp3.c" left="0" selected="0" name="unnamed" top="93" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="24" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\main.h" y="80" path="J:\Publizieren\Hardware\DingDong500\Firmware501\main.h" left="0" selected="0" name="unnamed" top="72" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\rtc.c" y="96" path="J:\Publizieren\Hardware\DingDong500\Firmware501\rtc.c" left="0" selected="0" name="unnamed" top="86" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\dcf.c" y="74" path="J:\Publizieren\Hardware\DingDong500\Firmware501\dcf.c" left="0" selected="1" name="unnamed" top="71" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.c" y="29" path="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.c" left="0" selected="0" name="unnamed" top="17" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="15" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\dcf.h" y="16" path="J:\Publizieren\Hardware\DingDong500\Firmware501\dcf.h" left="0" selected="0" name="unnamed" top="0" />
   <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="7" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\mp3.h" y="63" path="J:\Publizieren\Hardware\DingDong500\Firmware501\mp3.h" left="0" selected="0" name="unnamed" top="51" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="11" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.h" y="10" path="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.h" left="0" selected="0" name="unnamed" top="0" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="21" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.h" y="20" path="J:\Publizieren\Hardware\DingDong500\Firmware501\vfd.h" left="0" selected="0" name="unnamed" top="0" />
   <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\keyboard.h" y="65" path="J:\Publizieren\Hardware\DingDong500\Firmware501\keyboard.h" left="0" selected="0" name="unnamed" top="15" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\ds3231.cpp" y="25" path="J:\Publizieren\Hardware\DingDong500\Firmware501\ds3231.cpp" left="0" selected="0" name="unnamed" top="0" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="55" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\i2c_slave.h" y="8" path="J:\Publizieren\Hardware\DingDong500\Firmware501\i2c_slave.h" left="0" selected="0" name="unnamed" top="36" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\ds3231.h" y="19" path="J:\Publizieren\Hardware\DingDong500\Firmware501\ds3231.h" left="0" selected="0" name="unnamed" top="0" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="2" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\i2c_slave.cpp" y="12" path="J:\Publizieren\Hardware\DingDong500\Firmware501\i2c_slave.cpp" left="0" selected="0" name="unnamed" top="0" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="19" debugPath="c:\crossworks for arm 1.7\include\targets\LPC2141.h" y="1183" path="c:\crossworks for arm 1.7\include\targets\LPC2141.h" left="0" selected="0" name="unnamed" top="1165" />
-  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\main.c" y="40" path="J:\Publizieren\Hardware\DingDong500\Firmware501\main.c" left="0" selected="0" name="unnamed" top="37" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\ds3231.cpp" y="0" path="J:\Publizieren\Hardware\DingDong500\Firmware501\ds3231.cpp" left="0" selected="0" name="unnamed" top="0" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="33" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\i2c_slave.h" y="20" path="J:\Publizieren\Hardware\DingDong500\Firmware501\i2c_slave.h" left="0" selected="0" name="unnamed" top="0" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\i2c_slave.cpp" y="0" path="J:\Publizieren\Hardware\DingDong500\Firmware501\i2c_slave.cpp" left="0" selected="0" name="unnamed" top="0" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="18" debugPath="c:\crossworks for arm 1.7\include\targets\LPC2141.h" y="1148" path="c:\crossworks for arm 1.7\include\targets\LPC2141.h" left="0" selected="0" name="unnamed" top="1148" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\main.c" y="1170" path="J:\Publizieren\Hardware\DingDong500\Firmware501\main.c" left="0" selected="0" name="unnamed" top="1119" />
   <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="c:\crossworks for arm 1.7\include\targets\LPC210x.h" y="2023" path="c:\crossworks for arm 1.7\include\targets\LPC210x.h" left="0" selected="0" name="unnamed" top="2023" />
   <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\spi.c" y="86" path="J:\Publizieren\Hardware\DingDong500\Firmware501\spi.c" left="0" selected="0" name="unnamed" top="69" />
+  <SessionOpenFile useTextEdit="1" useBinaryEdit="0" codecName="Latin1" x="0" debugPath="J:\Publizieren\Hardware\DingDong500\Firmware501\ds3231.h" y="66" path="J:\Publizieren\Hardware\DingDong500\Firmware501\ds3231.h" left="0" selected="0" name="unnamed" top="41" />
  </Files>
  <ARMCrossStudioWindow activeProject="Firmware501" autoConnectTarget="/USB CrossConnect for ARM-RTCK" debugSearchFileMap="..\libmad-0.15.1b\minimad.c
 

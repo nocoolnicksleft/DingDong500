@@ -3,7 +3,7 @@
 #include "i2c_slave.h"
 
 
-// #define I2CDEBUG 1
+// #define DEBUG_I2C 1
 
 /***********************************************************/
 /* CTOR                                                    */
@@ -88,7 +88,7 @@ bool i2cSlave::setStart()
   while (!((* _onset) & I2C0CONSET_SI)  && (--timeout)); 
 
   if (!timeout) {
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
     debug_printf("I2C START Timeout %X Address %d\n",_status,_address);
 #endif
     return false;
@@ -96,13 +96,13 @@ bool i2cSlave::setStart()
   
   _status = (* _stat);
   
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
   debug_printf("I2C START Status %X Address %d\n",_status,_address);
 #endif
 
   if (_status != I2C_STATUS_START) 
   { 
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
     debug_printf("I2C Bus Busy, ABORTING Address %d\n",_address);
 #endif
     return false;
@@ -125,7 +125,7 @@ bool i2cSlave::setRestart()
   while (!((* _onset) & I2C0CONSET_SI)  && (--timeout)); 
   
   if (!timeout) {
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
     debug_printf("I2C START REPEAT Timeout %X\n",_status);
 #endif
     return false;
@@ -133,7 +133,7 @@ bool i2cSlave::setRestart()
 
   _status = (* _stat);
 
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
   debug_printf("I2C START REPEAT %X\n",_status);
 #endif
 
@@ -159,7 +159,7 @@ bool i2cSlave::setSLAW()
   while (!((* _onset) & I2C0CONSET_SI)  && (--timeout)); 
   
   if (!timeout) {
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
     debug_printf("I2C SLAW Timeout %X Address %d\n",_status,_address);
 #endif
     return false;
@@ -167,7 +167,7 @@ bool i2cSlave::setSLAW()
 
   _status = (* _stat);
 
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
   debug_printf("I2C SLAW Status %X Address %d\n",_status,_address);
 #endif
 
@@ -192,7 +192,7 @@ bool i2cSlave::setData(int data)
   while (!((* _onset) & I2C0CONSET_SI)  && (--timeout)); 
 
   if (!timeout) {
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
     debug_printf("I2C TRANSMIT Timeout %X\n",_status);
 #endif
     return false;
@@ -200,7 +200,7 @@ bool i2cSlave::setData(int data)
 
   _status = (* _stat);
 
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
   debug_printf("I2C TRANSMIT Status %X\n",_status);
 #endif
 
@@ -225,7 +225,7 @@ bool i2cSlave::setSLAR()
   while (!((* _onset) & I2C0CONSET_SI)  && (--timeout)); 
   
   if (!timeout) {
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
     debug_printf("I2C SLAR Timeout %X\n",_status);
 #endif
     return false;
@@ -233,7 +233,7 @@ bool i2cSlave::setSLAR()
 
   _status = (* _stat);
 
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
   debug_printf("I2C SLAR Status %X\n",_status);
 #endif
 
@@ -258,7 +258,7 @@ unsigned char i2cSlave::readByte()
   while (!((* _onset) & I2C0CONSET_SI)  && (--timeout)); 
   
   if (!timeout) {
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
     debug_printf("I2C READ Timeout %X\n",_status);
 #endif
     return false;
@@ -266,7 +266,7 @@ unsigned char i2cSlave::readByte()
 
   _status = (* _stat);
 
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
   debug_printf("I2C READ Status %X\n",_status);
 #endif
 
@@ -291,7 +291,7 @@ unsigned char i2cSlave::readLastByte()
   while (!((* _onset) & I2C0CONSET_SI)  && (--timeout)); 
 
   if (!timeout) {
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
     debug_printf("I2C READLAST Timeout %X\n",_status);
 #endif
     return false;
@@ -299,7 +299,7 @@ unsigned char i2cSlave::readLastByte()
 
   _status = (* _stat);
 
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
   debug_printf("I2C READLAST Status %X\n",_status);
 #endif
 
@@ -321,7 +321,7 @@ void i2cSlave::setStop()
 
   _status = (* _stat);
 
-#ifdef I2CDEBUG
+#ifdef DEBUG_I2C
   debug_printf("I2C STOP Status %X\n",_status);
 #endif
 }

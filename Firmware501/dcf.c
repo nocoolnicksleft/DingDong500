@@ -27,7 +27,7 @@ void dcfdownISR(void)
   
   dcfsignal = 0;
   dcfvalid = 0;
-#ifdef DEBUG_MAIN 
+#ifdef DEBUG_DCF 
   //debug_printf("d %u\n",dcfdeltatimer);
 #endif
 
@@ -36,7 +36,7 @@ void dcfdownISR(void)
    if (!dcfdecodenow) {
      dcfbuffer[(dcfbitcount / 8)] |= (1 << (dcfbitcount % 8)); // short for div/mod by 8
    }
-#ifdef DEBUG_MAIN 
+#ifdef DEBUG_DCF 
 //   debug_printf("1!\n");
 #endif
  }
@@ -71,7 +71,7 @@ void dcfupISR(void)
    
   } 
 
-#ifdef DEBUG_MAIN 
+#ifdef DEBUG_DCF 
    debug_printf("xbit: %u\n",dcfbitcount);
 #endif
 
@@ -95,8 +95,10 @@ int bcdencode(int decdata)
 int do_dcf_decode(struct dcftimestamp* dcf)
 {
 
+#ifdef DEBUG_DCF 
  // debug_printf("b %X %X %X %X c %u\n",dcfbuffer[0],dcfbuffer[1],dcfbuffer[2],dcfbuffer[3],dcfbitcount);
  //printf("V\r");
+#endif
 
   if ( (dcfbitcount == 59) && 
        ( (dcfbuffer[0] & 1) == 0 ) &&
@@ -119,6 +121,10 @@ int do_dcf_decode(struct dcftimestamp* dcf)
  return 0;
 }
 
+
+/*
+ Save time to internal RTC when two consecutive times have been received
+ */
 void dcfsavetime(void)
 {
      if ( (
@@ -129,13 +135,13 @@ void dcfsavetime(void)
      // alles super, zwei konsistente zeiten empfangen...
      // also setzen und speichern!
 #ifdef DEBUG_MAIN    
-      debug_printf("Valid Time: %02u:%02u %u, %02u.%02u.%02u\n",dcf2.hour,dcf2.min,dcf2.wday,dcf2.day,dcf2.month,dcf2.year);
+      debug_printf("Valid Time: %02u:%02u:xx %u, %02u.%02u.%02u\n",dcf2.hour,dcf2.min,dcf2.wday,dcf2.day,dcf2.month,dcf2.year);
 #endif
 
       dcfsync = 1;
-      CCR = 0x0;
-      CCR = 0x2;
-      CCR = 0x0;
+      CCR = 0x0;  // Stop RTC
+      CCR = CCR_CTCRST; // Reset RTC
+      CCR = 0x0; // Stop RTC
       SEC = 0;
       MIN = dcf2.min;
       HOUR = dcf2.hour;
@@ -143,12 +149,12 @@ void dcfsavetime(void)
       DOW = dcf2.wday;
       MONTH = dcf2.month;
       YEAR = 2000 + dcf2.year;
-      CCR = 0x1;
+      CCR = CCR_CLKEN | CCR_CLKSRC; // Enable RTC, set clock source to crystal
      } else { // if ( (dcf2.min 
       // zeit ist zwar gültig aber nicht konsistent mit der vorigen, 
       // also diese speichern und auf die nächste warten...
 #ifdef DEBUG_MAIN    
-      debug_printf("Decoded Time: %02u:%02u %u, %02u.%02u.%02u\n",dcf2.hour,dcf2.min,dcf2.wday,dcf2.day,dcf2.month,dcf2.year);
+      debug_printf("Decoded Time: %02u:%02u:xx %u, %02u.%02u.%02u\n",dcf2.hour,dcf2.min,dcf2.wday,dcf2.day,dcf2.month,dcf2.year);
 #endif
       dcfsync = 0;
      }

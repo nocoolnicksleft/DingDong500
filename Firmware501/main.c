@@ -8,20 +8,40 @@
 #include "ds3231.h"
 
 void rtc_write_config(char a, char b) {
+ RTCWrite(a,b);
 }
 
 char rtc_read_config(char a) {
- return 0;
+ return RTCRead(a);
 }
 
 void rtc_write_time() {
+ CurrentTime.hour = HOUR;
+ CurrentTime.minute = MIN;
+ CurrentTime.second = SEC;
+ CurrentTime.day = DOM;
+ CurrentTime.weekday = DOW;
+ CurrentTime.month = MONTH;
+ 
+ CurrentTime.year = (YEAR - 2000);
+
+ RTCSetTime(&CurrentTime);
 }
 
 char rtc_read_time() {
- return 0;
+ RTCGetTime(&CurrentTime);
+ HOUR = CurrentTime.hour;
+ MIN = CurrentTime.minute;
+ SEC = CurrentTime.second;
+ DOM = CurrentTime.day;
+ DOW = CurrentTime.weekday;
+ MONTH = CurrentTime.month;
+ YEAR = (2000 + CurrentTime.year);
+ return 1;
 }
 
 void rtc_init() {
+ initRTC();
 }
 
 
@@ -56,7 +76,7 @@ unsigned short int cfg_mp3title = 0;
 unsigned short int cfg_mp3volume = 5;
 unsigned short int cfg_mp3timeout = 60;
 unsigned short int cfg_displaytimeout = 60;
-unsigned short int cfg_showdebug = 0;
+unsigned short int cfg_showdebug = 1;
 unsigned short int cfg_entrymode = 0;
 
 // STRINGS
@@ -333,33 +353,38 @@ void printupdatevfd()
  static short int last_dcfsync = 0;
  static short int last_mp3state = 0;
 
-//  vfd_setcursor(54,11);
-//  vfd_putc(VFD_CMD_PIXEL_CLEAR ^ dcfsync);
 
+  // If DFC status has changed, clear area
   if (last_dcfsync != dcfsync) {
    if (dcfsync) {
     vfd_setcursor(64,6 + YOFFSET);
-    vfd_putc(0x1);
+  //  vfd_putc(0x1);
+   } else {
+    vfd_docmd4(VFD_CMD_AREA_CLEAR,64,4 + YOFFSET,71,14 + YOFFSET);
    }
-   else vfd_docmd4(VFD_CMD_AREA_CLEAR,64,4 + YOFFSET,71,14 + YOFFSET);
    last_dcfsync = dcfsync;
   }
 
+  // Indicator for DCF signal status
   vfd_setcursor(67,8 + YOFFSET);
   vfd_putc(VFD_CMD_PIXEL_CLEAR ^ dcfsignal);
 
+  // Indicator for DCF valid time received
   vfd_setcursor(67,9 + YOFFSET);
   vfd_putc(VFD_CMD_PIXEL_CLEAR ^ dcfvalid);
 
+  // Indicator for DCF time received
   vfd_setcursor(67,10 + YOFFSET);
   vfd_putc(VFD_CMD_PIXEL_CLEAR ^ dcfreceived);
 
+  // Show additional debug info
   if (cfg_showdebug) {
    vfd_putc(VFD_CMD_FONT_MINI);
    vfd_setcursor(0,22 + YOFFSET);
    vfd_printf("%02u %02u %02u %03u %04lu %04lu",SEC,dcfbitcount,dcf2.month,cfg_mp3volume,cfg_mp3title,mp3lasttitle);
   }
 
+   // Display alarm time or "OFF" when not active
    if (clockterminalstate != TSTATE_EDITALARM) {
     vfd_putc(VFD_CMD_FONT_5X7);
     vfd_setcursor(34,7 + YOFFSET);
@@ -861,6 +886,8 @@ void setup_ports(void)
             P0_BIT_AMP_STANDBY
             );
 
+  FIO0DIR = 0x0;
+
   IO1DIR = ( P1_BIT_MONITOR_1 |
              P1_BIT_MONITOR_2 );
 
@@ -1087,7 +1114,7 @@ void setup_interrupts(void)
 void readconfig()
 {
 #ifdef DEBUG_MAIN
-  debug_printf("-%X-",IO1PIN);
+  debug_printf("IO1PIN=%X\n",IO1PIN);
 #endif
   if (IO1PIN & P1_BIT_CONFIG_1) option1 = 1;
   if (IO1PIN & P1_BIT_CONFIG_2) option2 = 1;
@@ -1115,62 +1142,100 @@ void tick( void) {
 //  counter++;
 }
 
-int main( void) {
-/*
-  setupPorts();
-  secondticks = ctl_get_ticks_per_second() >> 1;
-  libarm_set_irq(1);
-  ctl_start_timer(tick);
-*/
 
-  char c;
+
+/*******************************************
+ Main
+*******************************************/
+
+int main( void) {
+
+//  char c;
 
   some_delay(STARTUP_DELAY);
 
+  HOUR = 1;
+  MIN = 1;
+  SEC = 0;
+  DOM = 1;
+  DOW = 1;
+  MONTH = 1;
+  YEAR = 1970;
+
   setup_ports();
-
-
 
   amp_off();
   readconfig();
+ 
 
   vfd_init();
-  vfd_setgraphics_macro(0x1,8,vfd_turm);
+
+//  vfd_setgraphics_macro(0x1,8,vfd_turm);
+  
+    vfd_setcursor(64,6 + YOFFSET);
+    vfd_putc(0x1);
 
 
-  rtc_init();
   rtc_read_time();
 
-  if (rtc_read_config(RTC_MAGICNUMBER) == 218) {
-   cfg_alarmstate = rtc_read_config(RTC_ALARMSTATE);
-   cfg_alarmmode  = rtc_read_config(RTC_ALARMMODE);
-   cfg_alarmminute = rtc_read_config(RTC_ALARMMINUTE);
-   cfg_alarmhour = rtc_read_config(RTC_ALARMHOUR);
-   cfg_alarmdays = rtc_read_config(RTC_ALARMDAYS);
-   cfg_mp3volume = rtc_read_config(RTC_MP3VOLUME);
-   cfg_mp3title  = rtc_read_config(RTC_MP3TITLE1);
-   cfg_mp3title  |= ( rtc_read_config(RTC_MP3TITLE2) << 8);
-   cfg_showdebug = rtc_read_config(RTC_SHOWDEBUG);
-   //radioFrequency = rtc_read_config_int(RTC_FREQUENCY);
+
+   #define RTC_MAGIC_NUMBER_VALUE 0x5
+
+   #define SETTINGS_A_MAGIC      B8(00001111)
+   #define SETTINGS_A_ALARMSTATE B8(00010000)
+   #define SETTINGS_A_ALARMMODE  B8(00100000)
+   #define SETTINGS_A_SHOWDEBUG  B8(01000000)
+
+   char settingsA = rtc_read_config(DS3231_SETTINGS_A);
+
+  if  ( ( settingsA & SETTINGS_A_MAGIC ) == RTC_MAGIC_NUMBER_VALUE ) {
+   
+   cfg_alarmstate = settingsA & SETTINGS_A_ALARMSTATE;
+   cfg_alarmmode = settingsA & SETTINGS_A_ALARMMODE;
+   cfg_showdebug = settingsA & SETTINGS_A_SHOWDEBUG;
+
+   cfg_alarmminute = rtc_read_config(DS3231_ALARM1_MINUTES);
+   cfg_alarmhour = rtc_read_config(DS3231_ALARM1_HOURS);
+   cfg_alarmdays = rtc_read_config(DS3231_ALARM1_DAYDATE);
+   cfg_mp3volume = rtc_read_config(DS3231_SETTINGS_B);
+   cfg_mp3title  = rtc_read_config(DS3231_SETTINGS_C);
+
 #ifdef DEBUG_MAIN
    debug_printf("read config\n");   
 #endif
+
   } else {
-   rtc_write_config(RTC_ALARMSTATE,cfg_alarmstate);
-   rtc_write_config(RTC_ALARMMODE,cfg_alarmmode);
-   rtc_write_config(RTC_ALARMMINUTE,cfg_alarmminute);
-   rtc_write_config(RTC_ALARMHOUR,cfg_alarmhour);
-   rtc_write_config(RTC_ALARMDAYS,cfg_alarmdays);
-   rtc_write_config(RTC_MP3VOLUME,cfg_mp3volume);
+
+  rtc_init();
+
+   settingsA = RTC_MAGIC_NUMBER_VALUE;
+
+   if (cfg_alarmstate) {
+    settingsA |= SETTINGS_A_ALARMSTATE;
+   }
+
+   if (cfg_alarmmode) {
+    settingsA |= SETTINGS_A_ALARMMODE;
+   }
+
+   if (cfg_showdebug) {
+    settingsA |= SETTINGS_A_SHOWDEBUG;
+   }
+   
+   rtc_write_config(DS3231_SETTINGS_A,settingsA);
+
+   rtc_write_config(DS3231_ALARM1_MINUTES,cfg_alarmminute);
+   rtc_write_config(DS3231_ALARM1_HOURS,cfg_alarmhour);
+   rtc_write_config(DS3231_ALARM1_DAYDATE,cfg_alarmdays);
+
+   rtc_write_config(DS3231_SETTINGS_B,cfg_mp3volume);
    cfg_mp3title = 0;
-   rtc_write_config(RTC_MP3TITLE1,cfg_mp3title);
-   rtc_write_config(RTC_MP3TITLE2,cfg_mp3title >> 8);
-   rtc_write_config(RTC_SHOWDEBUG,cfg_showdebug);
-   //rtc_write_config_int(RTC_FREQUENCY,radioFrequency);
-   rtc_write_config(RTC_MAGICNUMBER,218);
+   rtc_write_config(DS3231_SETTINGS_C,cfg_mp3title);
+
 #ifdef DEBUG_MAIN
    debug_printf("fresh config\n");   
 #endif
+
   }
 
   setup_interrupts();
@@ -1205,7 +1270,7 @@ int main( void) {
 
     if (mp3message) {
 #ifdef DEBUG_MAIN
-   //  debug_printf("%s\n",mp3buffer);
+     debug_printf("%s\n",mp3buffer);
 #endif
      domp3message();
      mp3message = 0;

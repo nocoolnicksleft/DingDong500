@@ -8,18 +8,6 @@
 / DS3231 RTC
 /**********************************************************/
 
-#define DS3231_WRITE B8(11010000)
-#define DS3231_READ B8(11010001)
-
-#define DS3231_CURRENTTIME 0x0
-#define DS3231_ALARMTIME1 0x7
-#define DS3231_ALARMTIME2 0xB
-
-#define DS3231_MASK_WEEKDAY B8(00000111)
-#define DS3231_MASK_DATE B8(00111111)
-#define DS3231_MASK_HOUR B8(00111111)
-#define DS3231_MASK_CENTURY B8(10000000)
-#define DS3231_MASK_MONTH B8(00011111)
 
 // int displayPulseTime = 0;
 
@@ -142,7 +130,7 @@ void RTCGetTime(struct atimestamp* timestamp)
              timestamp->year    = BCDdecode(time_year);
              timestamp->updated = 1;
 
-#if defined DEBUG_GENERAL
+#ifdef DEBUG_MAIN
 	debug_printf("RTCGetTime: %02u:%02u:%02u %u, %02u.%02u.%02u\n",timestamp->hour,
 	                                                            timestamp->minute,
                                                                     timestamp->second,
@@ -168,7 +156,7 @@ void RTCGetTime(struct atimestamp* timestamp)
 void RTCSetTime(struct atimestamp* timestamp)
 {
 
-#if defined DEBUG_GENERAL
+#ifdef DEBUG_MAIN
 	debug_printf("RTCSetTime: %02u:%02u:%02u %u, %02u.%02u.%02u\n",timestamp->hour,
 	                                                            timestamp->minute,
                                                                     timestamp->second,
